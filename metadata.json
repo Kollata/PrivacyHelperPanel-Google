@@ -1,0 +1,6 @@
+{
+  "name": "PrivacyHelper Panel",
+  "description": "Lightweight Windows privacy screen control panel with dynamic HCT theming, multi-monitor topology preview, recordable hotkeys, environment diagnostics, and floating tray controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

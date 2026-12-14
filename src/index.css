@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --m3-hue: 222;
+
+  /* Light theme defaults */
+  --m3-surface: hsl(var(--m3-hue), 24%, 97%);
+  --m3-surface-low: hsl(var(--m3-hue), 22%, 94%);
+  --m3-surface-mid: hsl(var(--m3-hue), 20%, 99%);
+  --m3-surface-high: hsl(var(--m3-hue), 20%, 92%);
+  --m3-primary: hsl(var(--m3-hue), 72%, 44%);
+  --m3-on-primary: #ffffff;
+  --m3-primary-container: hsl(var(--m3-hue), 78%, 90%);
+  --m3-on-primary-container: hsl(var(--m3-hue), 72%, 18%);
+  --m3-secondary-container: hsl(calc(var(--m3-hue) + 22), 38%, 90%);
+  --m3-on-secondary-container: hsl(calc(var(--m3-hue) + 22), 50%, 22%);
+  --m3-text: hsl(var(--m3-hue), 24%, 12%);
+  --m3-muted: hsl(var(--m3-hue), 14%, 40%);
+  --m3-outline: hsla(var(--m3-hue), 22%, 28%, 0.14);
+}
+
+html.dark {
+  --m3-surface: hsl(var(--m3-hue), 18%, 7%);
+  --m3-surface-low: hsl(var(--m3-hue), 18%, 10%);
+  --m3-surface-mid: hsl(var(--m3-hue), 18%, 13%);
+  --m3-surface-high: hsl(var(--m3-hue), 18%, 17%);
+  --m3-primary: hsl(var(--m3-hue), 84%, 72%);
+  --m3-on-primary: hsl(var(--m3-hue), 72%, 14%);
+  --m3-primary-container: hsl(var(--m3-hue), 48%, 22%);
+  --m3-on-primary-container: hsl(var(--m3-hue), 92%, 91%);
+  --m3-secondary-container: hsl(calc(var(--m3-hue) + 24), 28%, 21%);
+  --m3-on-secondary-container: hsl(calc(var(--m3-hue) + 24), 72%, 88%);
+  --m3-text: hsl(var(--m3-hue), 16%, 94%);
+  --m3-muted: hsl(var(--m3-hue), 12%, 66%);
+  --m3-outline: hsla(var(--m3-hue), 22%, 72%, 0.14);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--m3-surface);
+    color: var(--m3-text);
+    background-image:
+      radial-gradient(circle at 12% 8%, hsla(var(--m3-hue), 80%, 58%, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 92%, hsla(calc(var(--m3-hue) + 32), 75%, 52%, 0.06), transparent 40%);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms var(--spring), color 200ms var(--spring);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ph-surface {
+  background-color: var(--m3-surface-mid);
+  border: 1px solid var(--m3-outline);
+}
+
+.ph-surface-high {
+  background-color: var(--m3-surface-high);
+  border: 1px solid var(--m3-outline);
+}
+
+.ph-hero {
+  background: linear-gradient(135deg, var(--m3-primary-container) 0%, var(--m3-surface-mid) 70%);
+  border: 1px solid var(--m3-outline);
+}
+
+.ph-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ph-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ph-scroll::-webkit-scrollbar-thumb {
+  background: hsla(var(--m3-hue), 16%, 52%, 0.32);
+  border-radius: 999px;
+}
+
+.ph-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--m3-hue), 16%, 52%, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
